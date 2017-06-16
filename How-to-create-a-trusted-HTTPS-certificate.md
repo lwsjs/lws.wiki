@@ -13,10 +13,8 @@ Tested on Chrome on macOS.
     [ req_distinguished_name ]
 
     C = GB
-    ST = SomeState
-    L = SomeCity
-    O = SomeOrg
-    CN = mbp.local
+    O = lws
+    CN = lws
 
     [ v3_req ]
 
@@ -27,7 +25,10 @@ Tested on Chrome on macOS.
     subjectAltName = @alt_names
 
     [alt_names]
-    DNS.1 = mbp.local
+    IP.1 = 127.0.0.1
+    IP.2 = ::1
+    DNS.1 = localhost
+    DNS.2 = mbp.local
     ```
 
 1. Create a private key
@@ -37,13 +38,13 @@ Tested on Chrome on macOS.
 1. Create a Certificate Request
     * Must be SHA256 (Chrome)
     
-    `$ openssl req -new -nodes -sha256 -key private-key.pem -out mbp.local-csr.pem -config openssl.cnf`
+    `$ openssl req -new -nodes -sha256 -key private-key.pem -out lws-csr.pem -config openssl.cnf`
 
 1. Create a self-signed certificate
     * Must be SHA256 (Chrome)
     * Must explicitly pass `-extfile` and `extensions` in order for the extensions to copy from the certificate request to the certificate. See [here](https://mta.openssl.org/pipermail/openssl-users/2016-January/002764.html).
 
-    `$ openssl x509 -req -sha256 -in mbp.local-csr.pem -signkey private-key.pem -out mbp.local-cert.pem -extfile openssl.cnf -extensions v3_req`
+    `$ openssl x509 -req -sha256 -in lws-csr.pem -signkey private-key.pem -out lws-cert.pem -extfile openssl.cnf -extensions v3_req`
 
 1. Set macOS to always trust the certificate. 
 
@@ -54,6 +55,6 @@ Tested on Chrome on macOS.
 1. Launch lws
 
     ```
-    $ lws --key private-key.pem --cert mbp.local-cert.pem
+    $ lws --key private-key.pem --cert lws-cert.pem
     Serving at https://mbp.local:7990, https://127.0.0.1:7990, https://192.168.0.100:7990
     ```
