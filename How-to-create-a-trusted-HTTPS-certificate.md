@@ -1,6 +1,6 @@
 Tested on Chrome on macOS. 
 
-## Summary
+## Steps
 
 1. Create an openssl config file, save it as `openssl.cnf`.
 
@@ -36,13 +36,10 @@ Tested on Chrome on macOS.
     `$ openssl genrsa -out private-key.pem 2048`
 
 1. Create a Certificate Request
-    * Must be SHA256 (Chrome)
     
     `$ openssl req -new -nodes -sha256 -key private-key.pem -out lws-csr.pem -config openssl.cnf`
 
 1. Create a self-signed certificate
-    * Must be SHA256 (Chrome)
-    * Must explicitly pass `-extfile` and `extensions` in order for the extensions to copy from the certificate request to the certificate. See [here](https://mta.openssl.org/pipermail/openssl-users/2016-January/002764.html).
 
     `$ openssl x509 -req -sha256 -in lws-csr.pem -signkey private-key.pem -out lws-cert.pem -extfile openssl.cnf -extensions v3_req`
 
@@ -58,3 +55,9 @@ Tested on Chrome on macOS.
     $ lws --key private-key.pem --cert lws-cert.pem
     Serving at https://mbp.local:7990, https://127.0.0.1:7990, https://192.168.0.100:7990
     ```
+
+## Notes
+
+* [common name no longer supported in Chrome](https://www.chromestatus.com/feature/4981025180483584)
+* All cert components must be SHA256 (Chrome)
+* Due to a long-running bug in `openssl`, must explicitly pass `-extfile` and `extensions` in order for the extensions to copy from the certificate request to the certificate. See [here](https://mta.openssl.org/pipermail/openssl-users/2016-January/002764.html).
