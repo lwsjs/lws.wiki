@@ -1,4 +1,6 @@
-# Summary
+Tested on Chrome on macOS. 
+
+## Summary
 
 1. Create an openssl config file, save it as `openssl-san.cnf`.
 
