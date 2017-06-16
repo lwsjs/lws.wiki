@@ -2,7 +2,7 @@ Tested on Chrome on macOS.
 
 ## Summary
 
-1. Create an openssl config file, save it as `openssl-san.cnf`.
+1. Create an openssl config file, save it as `openssl.cnf`.
 
     ```
     [req]
@@ -37,13 +37,13 @@ Tested on Chrome on macOS.
 1. Create a Certificate Request
     * Must be SHA256 (Chrome)
     
-    `$ openssl req -new -nodes -sha256 -key private-key.pem -out mbp.local-csr.pem -config openssl-san.cnf`
+    `$ openssl req -new -nodes -sha256 -key private-key.pem -out mbp.local-csr.pem -config openssl.cnf`
 
 1. Create a self-signed certificate
     * Must be SHA256 (Chrome)
     * Must explicitly pass `-extfile` and `extensions` in order for the extensions to copy from the certificate request to the certificate. See [here](https://mta.openssl.org/pipermail/openssl-users/2016-January/002764.html).
 
-    `$ openssl x509 -req -sha256 -in mbp.local-csr.pem -signkey private-key.pem -out mbp.local-cert.pem -extfile openssl-san.cnf -extensions v3_req`
+    `$ openssl x509 -req -sha256 -in mbp.local-csr.pem -signkey private-key.pem -out mbp.local-cert.pem -extfile openssl.cnf -extensions v3_req`
 
 1. Set macOS to always trust the certificate. 
 
