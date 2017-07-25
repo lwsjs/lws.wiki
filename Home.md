@@ -1,3 +1,1 @@
-Welcome to the lws wiki!
-
-* How to get a green padlock
+Please visit the [local-web-server wiki](https://github.com/lwsjs/local-web-server/wiki). 
