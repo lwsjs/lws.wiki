@@ -7,6 +7,6 @@ Then run:
 
 Finally run `/bin/cli.js` and if everthing is ok with your initial setup, you may see the started server log, like:
 ```
-$ Listening on http://MacBook-Pro-de-Tiago.local:8000, http://127.0.0.1:8000, http://192.168.0.12:8000, http://10.202.254.181:8000
+$ Listening on http://laptop.local:8000, http://127.0.0.1:8000, http://192.168.0.12:8000, http://10.202.254.100:8000
 
 ```
