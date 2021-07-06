@@ -1,5 +1,5 @@
 
-After cloning lws, run `node --version` to make sure you are using node >v10 
+After cloning lws, run `node --version` to make sure you are using node > v14 
 Then run: 
 - `npm install`
 - `npm run test`
